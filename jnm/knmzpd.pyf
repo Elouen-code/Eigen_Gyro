@@ -1,0 +1,108 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module knmzpd ! in 
+    interface  ! in :knmzpd
+        subroutine knmzpd(om,za,zb,zc,zd,bi,n,m,res) ! in :knmzpd:knmzpd.f
+            double complex intent(in) :: om
+            double complex intent(in) :: za
+            double complex intent(in) :: zb
+            double complex intent(in) :: zc
+            double complex intent(in) :: zd
+            double precision intent(in) :: bi
+            integer intent(in) :: n
+            integer intent(in) :: m
+            double complex intent(out) :: res
+            double precision :: rr
+            integer :: mf
+            integer :: nf
+            double precision :: bbi
+            double complex :: zaa
+            double complex :: zbb
+            double complex :: zcc
+            double complex :: zdd
+            double complex :: w
+            double complex :: sqw
+            common /fngncom/ rr
+            common /knmcom/ mf,nf,bbi,zaa,zbb,zcc,zdd,w,sqw
+        end subroutine knmzpd
+        subroutine dknmzpd(za,zb,zc,zd,bi,n,m,res) ! in :knmzpd:knmzpd.f
+            double complex intent(in) :: za
+            double complex intent(in) :: zb
+            double complex intent(in) :: zc
+            double complex intent(in) :: zd
+            double precision intent(in) :: bi
+            integer intent(in) :: n
+            integer intent(in) :: m
+            double complex intent(out) :: res
+            double precision :: rr
+            integer :: mf
+            integer :: nf
+            double precision :: bbi
+            double complex :: zaa
+            double complex :: zbb
+            double complex :: zcc
+            double complex :: zdd
+            double complex :: w
+            double complex :: sqw
+            common /fngncom/ rr
+            common /knmcom/ mf,nf,bbi,zaa,zbb,zcc,zdd,w,sqw
+        end subroutine dknmzpd
+        subroutine ynmzpd(za,zb,bi,n,m,res) ! in :knmzpd:knmzpd.f
+            double complex intent(in) :: za
+            double complex intent(in) :: zb
+            double precision intent(in) :: bi
+            integer intent(in) :: n
+            integer intent(in) :: m
+            double complex intent(out) :: res
+            double precision :: rr
+            integer :: mf
+            integer :: nf
+            double precision :: bbi
+            double complex :: zaa
+            double complex :: zbb
+            double complex :: zcc
+            double complex :: zdd
+            double complex :: w
+            double complex :: sqw
+            common /fngncom/ rr
+            common /knmcom/ mf,nf,bbi,zaa,zbb,zcc,zdd,w,sqw
+        end subroutine ynmzpd
+        subroutine knmvec(za,zb,zc,zd,b,n,m,numza,res) ! in :knmzpd:knmzpd.f
+            double complex dimension(numza),intent(in) :: za
+            double complex intent(in) :: zb
+            double complex intent(in) :: zc
+            double complex intent(in) :: zd
+            double precision intent(in) :: b
+            integer intent(in) :: n
+            integer intent(in) :: m
+            integer, optional,intent(in),depend(za) :: numza=len(za)
+            double complex dimension(numza),intent(out),depend(numza) :: res
+        end subroutine knmvec
+        subroutine dknmvec(za,zb,zc,zd,b,n,m,numza,res) ! in :knmzpd:knmzpd.f
+            double complex dimension(numza),intent(in) :: za
+            double complex intent(in) :: zb
+            double complex intent(in) :: zc
+            double complex intent(in) :: zd
+            double precision intent(in) :: b
+            integer intent(in) :: n
+            integer intent(in) :: m
+            integer, optional,intent(in),depend(za) :: numza=len(za)
+            double complex dimension(numza),intent(out),depend(numza) :: res
+        end subroutine dknmvec
+        subroutine ynmvec(za,zb,zc,zd,b,n,m,numza,res) ! in :knmzpd:knmzpd.f
+            double complex dimension(numza),intent(in) :: za
+            double complex intent(in) :: zb
+            double complex intent(in) :: zc
+            double complex intent(in) :: zd
+            double precision intent(in) :: b
+            integer intent(in) :: n
+            integer intent(in) :: m
+            integer, optional,intent(in),depend(za) :: numza=len(za)
+            double complex dimension(numza),intent(out),depend(numza) :: res
+        end subroutine ynmvec
+    end interface 
+end python module knmzpd
+
+! This file was auto-generated with f2py (version:2).
+! See http://cens.ioc.ee/projects/f2py2e/

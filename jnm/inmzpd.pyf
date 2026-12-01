@@ -1,0 +1,64 @@
+!    -*- f90 -*-
+! Note: the context of this file is case sensitive.
+
+python module inmzpd ! in 
+    interface  ! in :inmzpd
+        subroutine inmzpd(za,zb,bi,n,m,res) ! in :inmzpd:inmzpd.f
+            double complex intent(in) :: za
+            double precision intent(in) :: zb
+            double precision intent(in) :: bi
+            integer intent(in) :: n
+            integer intent(in) :: m
+            double complex intent(out) :: res
+            double precision :: rr
+            integer :: mf
+            integer :: nf
+            double precision :: zbb
+            double precision :: bbi
+            double complex :: zaa
+            double complex :: w
+            double complex :: sqw
+            common /fngncom/ rr
+            common /inmcom/ mf,nf,zbb,bbi,zaa,w,sqw
+        end subroutine inmzpd
+        subroutine jnmzpd(za,zb,bi,n,m,res) ! in :inmzpd:inmzpd.f
+            double complex intent(in) :: za
+            double precision intent(in) :: zb
+            double precision intent(in) :: bi
+            integer intent(in) :: n
+            integer intent(in) :: m
+            double complex intent(out) :: res
+            double precision :: rr
+            integer :: mf
+            integer :: nf
+            double precision :: zbb
+            double precision :: bbi
+            double complex :: zaa
+            double complex :: w
+            double complex :: sqw
+            common /fngncom/ rr
+            common /inmcom/ mf,nf,zbb,bbi,zaa,w,sqw
+        end subroutine jnmzpd
+        subroutine inmvec(za,zb,b,n,m,numza,res) ! in :inmzpd:inmzpd.f
+            double complex dimension(numza),intent(in) :: za
+            double precision intent(in) :: zb
+            double precision intent(in) :: b
+            integer intent(in) :: n
+            integer intent(in) :: m
+            integer, optional,intent(in),depend(za) :: numza=len(za)
+            double complex dimension(numza),intent(out),depend(numza) :: res
+        end subroutine inmvec
+        subroutine jnmvec(za,zb,b,n,m,numza,res) ! in :inmzpd:inmzpd.f
+            double complex dimension(numza),intent(in) :: za
+            double precision intent(in) :: zb
+            double precision intent(in) :: b
+            integer intent(in) :: n
+            integer intent(in) :: m
+            integer, optional,intent(in),depend(za) :: numza=len(za)
+            double complex dimension(numza),intent(out),depend(numza) :: res
+        end subroutine jnmvec
+    end interface 
+end python module inmzpd
+
+! This file was auto-generated with f2py (version:2).
+! See http://cens.ioc.ee/projects/f2py2e/

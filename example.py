@@ -73,7 +73,7 @@ egy.parameters(dict_param, instability="my_instability")
 
 # ______________________________________Run the roots resolution________________________________________
 # Compute over the grid the nsols roots of the dispersion relation. om_sol.shape = (Nx, Ny, nsols)
-# For the implemented ITG case, lenght space is dimensilized by ion thermal Larmor radius and time is dimensiolized ion thermal caracteristic time Ln/vt
+# For the implemented ITG case, lenght space is dimensilized by ion thermal Larmor radius and time is dimensiolized by ion thermal caracteristic time Ln/vt
 # If the grid was build using egy.k_grid_regular(), only the upper plane (ky>0) will be retrun by assuming Hermitian symetry. 
 # **kwarg could be added related to the scipy.least_squares function used to find the roots after the braketing
 om_sol, kx_mesh, ky_mesh = egy.run(progress_bar = True, nsols=1)

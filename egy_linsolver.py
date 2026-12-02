@@ -13,7 +13,10 @@ import jnm.rectint as ri # pour cadriller les rectangle (braketing technique)
 import numpy as np
 import scipy.optimize as sop
 from tqdm import trange
-from egy_helpers import epsitg, d_epsitg
+try:
+    from .egy_helpers import epsitg, d_epsitg
+except ImportError:
+    from egy_helpers import epsitg, d_epsitg
 
 # class for the linear resolution
 class Eigen_solver:

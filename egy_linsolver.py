@@ -6,17 +6,20 @@ Created on Thu Nov 26 16:00:59 2026
 @author: elouen
 """
 
-# Ozgur python routines
-import jnm.rectint as ri # pour cadriller les rectangle (braketing technique)
+# pour cadriller les rectangle (braketing technique)
+try:
+    import jnm.rectint as ri
+except ImportError:
+    import Eigen_Gyro.jnm.rectint as ri
 
 # usefull library
 import numpy as np
 import scipy.optimize as sop
 from tqdm import trange
 try:
-    from .egy_helpers import epsitg, d_epsitg
-except ImportError:
     from egy_helpers import epsitg, d_epsitg
+except ImportError:
+    from Eigen_Gyro.egy_helpers import epsitg, d_epsitg
 
 # class for the linear resolution
 class Eigen_solver:
@@ -100,11 +103,19 @@ class Eigen_solver:
         # definie le nombre de racine
         self.nsols = nsols
         
+        # definition des progress bar
+        if (len(self.kx_lst) > 1 and len(self.ky_lst) > 1):
+            progress_bar1, progress_bar2 = progress_bar, progress_bar
+        elif (len(self.kx_lst) == 1 and len(self.ky_lst) > 1):
+            progress_bar1, progress_bar2 = progress_bar, False
+        elif (len(self.kx_lst) > 1 and len(self.ky_lst) == 1):
+            progress_bar1, progress_bar2 = False, progress_bar
+        
         # résolution en fonction de la méthode choisi
         if self.method == "follow_roots":
-            self.om_sol = self.follow_roots(progress_bar, **kwargs)
+            self.om_sol = self.follow_roots(progress_bar1, progress_bar2, **kwargs)
         elif self.method == "full_braketing":
-            self.om_sol = self.full_braketing(progress_bar, **kwargs)
+            self.om_sol = self.full_braketing(progress_bar1, progress_bar2, **kwargs)
         else:
             raise Exception("Wrong nemerical method name. Chose between 'follow_roots' or 'full_braketing'.")
             
@@ -121,7 +132,7 @@ class Eigen_solver:
             
         return self.om_sol, self.kx_mesh, self.ky_mesh
     
-    def follow_roots(self, progress_bar, **kwargs):
+    def follow_roots(self, progress_bar1, progress_bar2, **kwargs):
         # variable temporaire (kx,ky) pour le calcul de valeurs propre (fixé arbitrairement au point initial que l'on va calculer)
         kx = 0 # kx initial
         ky = self.ky0 # ky initial
@@ -136,8 +147,8 @@ class Eigen_solver:
         idx_sort = np.arange(self.nsols) # idsx_sort v être utile pour tr
 
         # boucle qui parcourt tout les ky puis tout les kx (sauf l'axe ky=0 qui doit être traité à pars)
-        for j in trange(self.ky_lst.shape[0], desc = "ky", disable = not(progress_bar)):
-            for i in trange(self.kx_lst.shape[0], leave = False, desc = "kx", disable = not(progress_bar)):
+        for j in trange(self.ky_lst.shape[0], desc = "ky", disable = not(progress_bar1)):
+            for i in trange(self.kx_lst.shape[0], leave = False, desc = "kx", disable = not(progress_bar2)):
                 if j == (self.ky_lst.shape[0]-self.j_ky0):
                     continue # si j = (ky_lst.shape[0]-j_ky0) alors on se trouve sur l'axe ky=0
                 else:
@@ -202,7 +213,7 @@ class Eigen_solver:
                         om_sol[i,self.j_real(j),l]=om
         return om_sol
     
-    def full_braketing(self, progress_bar, **kwargs):
+    def full_braketing(self, progress_bar1, progress_bar2, **kwargs):
         # variable temporaire (kx,ky) pour le calcul de valeurs propre (fixé arbitrairement au point initial que l'on va calculer)
         kx, ky = 0.1, 0.1
         
@@ -216,8 +227,8 @@ class Eigen_solver:
         idx_sort = np.arange(self.nsols) # idsx_sort v être utile pour tr
 
         # boucle qui parcourt tout les ky puis tout les kx (sauf l'axe ky=0 qui doit être traité à pars)
-        for j in trange(1, self.ky_lst.shape[0], desc = "ky"):
-            for i in trange(self.kx_lst.shape[0], leave = False, desc = "kx"):
+        for j in trange(1, self.ky_lst.shape[0], desc = "ky", disable = not(progress_bar1)):
+            for i in trange(self.kx_lst.shape[0], leave = False, desc = "kx", disable = not(progress_bar2)):
                 kx, ky = self.kx_lst[i], self.ky_lst[j]
                     
                 # on définie le premier carré de recherche "rect" (le plus gros qui sera ensuite divisé en carré plus petit) avec deux point / rect = [[omega_0,gamma_0],[delta_omega,delta_gamma]] 

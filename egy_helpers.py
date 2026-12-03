@@ -6,8 +6,11 @@ Created on Thu Nov 26 16:00:59 2026
 @author: elouen
 """
 
-# Ozgur fortran routines
-import jnm.inmzpd as gp # pour calculer les fonction Inm et Jnm (gp.inmzpd et gp.jnmzpd)
+# Ozgur fortran routines pour calculer les fonction Inm et Jnm (gp.inmzpd et gp.jnmzpd)
+try:
+    import jnm.inmzpd as gp
+except ImportError:
+    import Eigen_Gyro.jnm.inmzpd as gp
 
 # usefull library
 import numpy as np
